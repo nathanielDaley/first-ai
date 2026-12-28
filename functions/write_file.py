@@ -1,5 +1,28 @@
 import os
+from openai.types.chat import ChatCompletionToolParam
 
+
+schema_write_file: ChatCompletionToolParam = {
+    "type": "function",
+    "function": {
+        "name": "write_file",
+        "description": "Overwrites a valid text file relative to the working directory with a provided string.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "file_path": {
+                    "type": "string",
+                    "description": "Writes a string to a file relative to the working directory, creating the file and parent directories if necessary or overwriting an existing file.",
+                    },
+                "content": {
+                    "type": "string",
+                    "description": "string to write to the file",
+                },
+            },
+            "required": ["file_path", "content"],
+        },
+    },
+}
 def write_file(working_directory: str, file_path: str, content: str) -> str:
     try:
         absolute_path = os.path.abspath(working_directory)

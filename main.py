@@ -1,12 +1,11 @@
 import os
 import argparse
-import json
 from dotenv import load_dotenv
 from openai import OpenAI
 from openai.types.chat import ChatCompletionMessageParam
 
 from prompts import system_prompt
-from call_function import available_functions
+from call_function import call_function, available_functions
 
 load_dotenv()
 api_key = os.environ.get("OPENROUTER_API_KEY")
@@ -39,8 +38,12 @@ def main():
                 if tool_call.type != "function":
                     continue
 
-                function_args = json.loads(tool_call.function.arguments or "{}")
-                print(f"Calling function: {tool_call.function.name}({function_args})")
+                result_message = call_function(tool_call, args.verbose)
+
+                if not result_message["content"]:
+                    raise RuntimeError("Error: no valid result content")
+                if args.verbose:
+                    print(f"-> {result_message['content']}")
         else:
             print(f"Response: {message.content}")
     else:
