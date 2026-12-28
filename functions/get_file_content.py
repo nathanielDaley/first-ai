@@ -17,7 +17,7 @@ def get_file_content(working_directory: str, file_path: str) -> str:
             file_content_string = f.read(MAX_CHARS)
             
             if f.read(1):
-                file_content_string += f'[...File "{target_file_path}" truncated at {MAX_CHARS} characters]'
+                file_content_string += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
 
         return file_content_string
 
