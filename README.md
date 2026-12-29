@@ -77,14 +77,6 @@ first-ai/
 └── uv.lock
 ```
 
-## Running Tests
-
-Run the test suite with:
-
-```bash
-uv run pytest
-```
-
 ## Technologies
 
 - Python
